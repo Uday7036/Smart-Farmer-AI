@@ -6,8 +6,10 @@ import os
 from scipy.sparse import hstack
 
 # Project model folder
-MODEL_FOLDER = r'C:\Users\Administrator\Documents\Smart_Farmer_AI\models'
-
+MODEL_FOLDER = os.path.join(
+    os.path.dirname(os.path.dirname(__file__)),
+    "models"
+)
 # Load models
 crop_model = joblib.load(os.path.join(MODEL_FOLDER, 'crop_recommendation_model.pkl'))
 yield_model = joblib.load(os.path.join(MODEL_FOLDER, 'crop_yield_model.pkl'))
